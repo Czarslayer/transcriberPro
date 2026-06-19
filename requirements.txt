@@ -1,0 +1,14 @@
+# --- Web app (FastAPI server) ---
+fastapi              # web framework
+uvicorn              # ASGI server
+python-multipart     # required for file uploads (UploadFile)
+
+# --- Transcription backends ---
+openai-whisper       # cpu backend + audio loading/writers (whisper.audio, whisper.utils)
+transformers         # hf backend: run transformers-format fine-tunes (e.g. aihpi/FrWhisper)
+accelerate           # device placement for the hf backend
+mlx-whisper          # optional: Apple Silicon GPU backend for the CLI (macOS only)
+
+# torch is required. On Apple Silicon it is often provided by the system Python;
+# if installing fresh: pip install torch
+# ffmpeg (system package) is required to decode .m4a/.mp4 — install via Homebrew: brew install ffmpeg

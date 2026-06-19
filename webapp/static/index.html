@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Transcriber Pro — UM6P</title>
+  <link rel="stylesheet" href="static/styles.css" />
+</head>
+<body>
+  <header class="topbar liquid" data-liquid-scale="60" data-liquid-bezel="40" data-liquid-chroma>
+    <div class="brand">
+      <img class="brand-logo" src="static/um6p-white.svg" alt="UM6P" />
+      <span class="brand-div" aria-hidden="true"></span>
+      <div class="brand-text">
+        <h1>Transcriber&nbsp;Pro</h1>
+        <p>Transcription audio française — propulsée par FrWhisper</p>
+      </div>
+    </div>
+    <div id="model-status" class="model-pill liquid" title="État du modèle">
+      <span class="dot"></span><span class="label">Modèle&nbsp;: …</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="dropzone" class="dropzone liquid" data-liquid-scale="64" data-liquid-bezel="90" data-liquid-chroma tabindex="0" aria-label="Déposer des fichiers audio">
+      <input id="file-input" type="file" multiple accept=".m4a,.mp3,.wav,.aac,.flac,.ogg,.mp4,.mov,.webm" hidden />
+      <div class="dz-inner">
+        <div class="dz-icon" aria-hidden="true">⬆</div>
+        <p class="dz-title">Glissez vos fichiers audio ici</p>
+        <p class="dz-sub">ou <button id="browse-btn" class="link-btn" type="button">parcourez</button> · M4A, MP3, WAV, AAC… · plusieurs fichiers acceptés</p>
+      </div>
+    </section>
+
+    <section class="queue-head">
+      <h2>File de transcription</h2>
+      <div class="queue-meta">
+        <span id="queue-summary">Aucun fichier</span>
+      </div>
+    </section>
+
+    <section id="jobs" class="jobs" aria-live="polite"></section>
+    <div id="empty" class="empty">Vos transcriptions apparaîtront ici. Les fichiers sont traités un par un.</div>
+  </main>
+
+  <!-- transcript modal -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card liquid" data-liquid-scale="64" data-liquid-chroma>
+      <div class="modal-head">
+        <h3 id="modal-title">Transcription</h3>
+        <button id="modal-close" class="icon-btn" aria-label="Fermer">✕</button>
+      </div>
+      <pre id="modal-body" class="modal-body"></pre>
+      <div class="modal-foot">
+        <a id="modal-dl-txt" class="btn" download>Télécharger .txt</a>
+        <a id="modal-dl-srt" class="btn ghost" download>Télécharger .srt</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <span>Transcriber Pro · exécution locale · Apple GPU (MPS)</span>
+  </footer>
+
+  <script src="static/glass.js"></script>
+  <script src="static/app.js"></script>
+</body>
+</html>

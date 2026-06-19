@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# App data (uploaded audio + generated transcripts) — created at runtime
+webapp/data/
+
+# Network-specific CA bundle (optional; see certs/README.md)
+certs/*.pem
+
+# OS / editor cruft
+.DS_Store
+*.bak
+*.swp
